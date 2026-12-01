@@ -29,6 +29,10 @@ To install Ray on ROCm, you have the following options:
 * :ref:`install-rocm-ray-bare-metal`
 * :ref:`build-rocm-ray-from-source`
 
+.. note::
+
+   This release uses a pinned Ray master build, so ``pip`` reports version ``3.0.0.dev0`` instead of 2.59.0.
+
 .. _build-ray-rocm-docker-image:
 
 Build your own Docker image
