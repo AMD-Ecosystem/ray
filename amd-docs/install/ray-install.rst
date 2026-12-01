@@ -51,6 +51,18 @@ Build your own Docker image
       cd ray
       docker build -f docker/Dockerfile.rocm10.2 -t my-rocm-ray .
 
+   .. note::
+
+      The Dockerfile supports the following optional build arguments. Set them with
+      ``--build-arg <name>=<value>``. If you don't set them, the build uses the
+      default base image and the pinned Ray wheel that this release was validated with.
+
+      - ``BASE_IMAGE``: the base image that provides ROCm, PyTorch, and vLLM.
+
+      - ``RAY_VERSION``: the Ray build to install. Valid values are ``stable``
+        (the latest Ray release), ``nightly`` (the latest nightly wheel), a version
+        number such as ``2.59.0``, or the URL of a Ray wheel.
+
 3. Launch and connect to the container:
 
    .. code-block:: bash
