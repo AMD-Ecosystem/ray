@@ -13,12 +13,12 @@ System requirements
 
 To use Ray `2.59.0 <https://github.com/AMD-Ecosystem/ray/tree/release/2.59.0.amd0>`__, you need the following prerequisites:
 
-- **ROCm version:** `10.1.0 <https://rocm.docs.amd.com/en/docs-10.1.0/>`__
+- **ROCm version:** `10.2.0 <https://rocm.docs.amd.com/en/docs-10.2.0/>`__
 - **Operating system:** Ubuntu 24.04
 - **GPU platform:** AMD Instinct™ MI300X, MI325X, MI350X and MI355X
-- **PyTorch:** `2.13.0 <https://github.com/ROCm/pytorch/tree/release/2.13>`__
-- **Python:** `3.14 <https://www.python.org/downloads/release/python-3148/>`__
-- **vLLM:** `0.29.0 <https://github.com/vllm-project/vllm/releases/tag/v0.29.0>`__
+- **PyTorch:** `2.14.0 <https://github.com/ROCm/pytorch/tree/release/2.14>`__
+- **Python:** `3.14 <https://www.python.org/downloads/release/python-31410/>`__
+- **vLLM:** `0.32.1 <https://github.com/vllm-project/vllm/releases/tag/v0.32.1rc0>`__
 
 Install Ray
 ================================================================================
@@ -45,7 +45,7 @@ Build your own Docker image
    .. code-block:: bash
 
       cd ray
-      docker build -f docker/Dockerfile.rocm -t my-rocm-ray .
+      docker build -f docker/Dockerfile.rocm10.2 -t my-rocm-ray .
 
 3. Launch and connect to the container:
 
@@ -97,7 +97,7 @@ Install Ray on bare metal or a custom container
 
 Follow these steps if you prefer to install ROCm manually on your host system or in a custom container.
 
-1. Install ROCm. Follow the `ROCm installation guide <https://rocm.docs.amd.com/en/docs-10.1.0/install/rocm.html>`_ to install ROCm on your system.
+1. Install ROCm. Follow the `ROCm installation guide <https://rocm.docs.amd.com/en/docs-10.2.0/install/rocm.html>`_ to install ROCm on your system.
 
    Once installed, verify your ROCm installation using:
 
@@ -110,39 +110,39 @@ Follow these steps if you prefer to install ROCm manually on your host system or
    .. code-block:: bash
 
       +------------------------------------------------------------------------------+
-      | AMD-SMI            27.1.0+7da43026                                           |
-      | amdgpu Version:    6.19.14.31400100                                          |
-      | ROCm Version:      10.1.0                                                    |
-      | VBIOS Version:     00160474                                                  |
-      | FW PLDM:           01.25.04.02                                               |
+      | AMD-SMI            27.2.0+2a0e6e67                                           |
+      | amdgpu Version:    6.16.13                                                   |
+      | ROCm Version:      10.2.0                                                    |
+      | VBIOS Version:     00182096                                                  |
+      | FW PLDM:           00.25.06.00                                               |
       | Platform:          Linux Baremetal                                           |
       |-------------------------------------+----------------------------------------|
       | BDF                        GPU-Name | Mem-Uti   Temp   UEC       Power-Usage |
       | GPU  HIP-ID  OAM-ID  Partition-Mode | GFX-Uti    Fan               Mem-Usage |
       |=====================================+========================================|
-      | 0000:09:00.0    AMD Instinct MI325X | 0 %      54 °C   0          139/1000 W |
-      |   0       1       3        SPX/NPS1 | 0 %        N/A           283/262128 MB |
+      | 0000:0c:00.0    AMD Instinct MI300X | 0 %      37 °C   0           149/750 W |
+      |   0       0       2        SPX/NPS1 | 0 %        N/A           284/196592 MB |
       |-------------------------------------+----------------------------------------|
-      | 0000:1b:00.0    AMD Instinct MI325X | 0 %      64 °C   0          163/1000 W |
-      |   1       3       2        SPX/NPS1 | 0 %        N/A           284/262128 MB |
+      | 0000:22:00.0    AMD Instinct MI300X | 0 %      39 °C   0           153/750 W |
+      |   1       1       1        SPX/NPS1 | 0 %        N/A           283/196592 MB |
       |-------------------------------------+----------------------------------------|
-      | 0000:6b:00.0    AMD Instinct MI325X | 0 %      63 °C   0          171/1000 W |
-      |   2       2       1        SPX/NPS1 | 0 %        N/A           283/262128 MB |
+      | 0000:38:00.0    AMD Instinct MI300X | 0 %      37 °C   0           155/750 W |
+      |   2       2       0        SPX/NPS1 | 0 %        N/A           283/196592 MB |
       |-------------------------------------+----------------------------------------|
-      | 0000:79:00.0    AMD Instinct MI325X | 0 %      51 °C   0          142/1000 W |
-      |   3       0       0        SPX/NPS1 | 0 %        N/A           283/262128 MB |
+      | 0000:5c:00.0    AMD Instinct MI300X | 0 %      36 °C   0           149/750 W |
+      |   3       3       3        SPX/NPS1 | 0 %        N/A           283/196592 MB |
       |-------------------------------------+----------------------------------------|
-      | 0000:89:00.0    AMD Instinct MI325X | 0 %      53 °C   0          138/1000 W |
-      |   4       5       7        SPX/NPS1 | 0 %        N/A           283/262128 MB |
+      | 0000:9f:00.0    AMD Instinct MI300X | 0 %      36 °C   0           150/750 W |
+      |   4       4       7        SPX/NPS1 | 0 %        N/A           283/196592 MB |
       |-------------------------------------+----------------------------------------|
-      | 0000:9a:00.0    AMD Instinct MI325X | 0 %      62 °C   0          167/1000 W |
-      |   5       7       6        SPX/NPS1 | 0 %        N/A           283/262128 MB |
+      | 0000:af:00.0    AMD Instinct MI300X | 0 %      36 °C   0           148/750 W |
+      |   5       5       5        SPX/NPS1 | 0 %        N/A           283/196592 MB |
       |-------------------------------------+----------------------------------------|
-      | 0000:ea:00.0    AMD Instinct MI325X | 0 %      65 °C   0          173/1000 W |
-      |   6       6       5        SPX/NPS1 | 0 %        N/A           283/262128 MB |
+      | 0000:bf:00.0    AMD Instinct MI300X | 0 %      37 °C   0           154/750 W |
+      |   6       6       4        SPX/NPS1 | 0 %        N/A           283/196592 MB |
       |-------------------------------------+----------------------------------------|
-      | 0000:f9:00.0    AMD Instinct MI325X | 0 %      55 °C   0          151/1000 W |
-      |   7       4       4        SPX/NPS1 | 0 %        N/A           283/262128 MB |
+      | 0000:df:00.0    AMD Instinct MI300X | 0 %      39 °C   0           149/750 W |
+      |   7       7       6        SPX/NPS1 | 0 %        N/A           283/196592 MB |
       +-------------------------------------+----------------------------------------+
       +------------------------------------------------------------------------------+
       | Processes:                                                                   |
