@@ -20,6 +20,12 @@ To use Ray `2.59.0 <https://github.com/AMD-Ecosystem/ray/tree/release/2.59.0.amd
 - **Python:** `3.14 <https://www.python.org/downloads/release/python-31410/>`__
 - **vLLM:** `0.32.1 <https://github.com/vllm-project/vllm/releases/tag/v0.32.1rc0>`__
 
+.. note::
+
+   ``docker/Dockerfile.rocm10.2`` uses
+   ``rocm/vllm:rocm10.2.0_ubuntu24.04_py3.14-pytorch_2.14.0_vllm-0.32.0``
+   as its base image. vLLM publishes the 0.32.1 version listed above under that tag name.
+
 Install Ray
 ================================================================================
 
