@@ -85,7 +85,7 @@ Build your own Docker image
          -v $HOME:$HOME \
          --shm-size 128G \
          -w $PWD \
-         --name rocm_verl \
+         --name rocm_ray \
          my-rocm-ray \
          /bin/bash
 
