@@ -44,7 +44,7 @@ To install Ray on ROCm, you have the following options:
 Build your own Docker image
 --------------------------------------------------------------------------------------
 
-1. Clone the `https://github.com/AMD-Ecosystem/ray <https://github.com/AMD-Ecosystem/ray>`__ repository:
+1. Clone the `https://github.com/AMD-Ecosystem/ray/tree/release/2.59.0.amd0 <https://github.com/AMD-Ecosystem/ray/tree/release/2.59.0.amd0>`__ repository:
 
    .. code-block:: bash
 
