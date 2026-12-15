@@ -13,7 +13,7 @@ html_theme = "rocm_docs_theme"
 html_theme_options = {
     "flavor": "rocm-llmext",
     "repository_url": "https://github.com/AMD-Ecosystem/ray",
-    "repository_branch": "docs/26.10",
+    "repository_branch": "docs/26.11",
     "path_to_docs": "amd-docs",
     "use_repository_button": True,
     "use_issues_button": True,
@@ -32,7 +32,7 @@ there exists a non-null value mapped to docs_header_version, then the header in
 the documentation page will contain the given version string.
 '''
 html_context = {
-    "docs_header_version": "26.10"
+    "docs_header_version": "26.11"
 }
 
 

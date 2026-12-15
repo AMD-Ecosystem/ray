@@ -18,9 +18,9 @@ runtime  <https://docs.ray.io/en/latest/ray-core/walkthrough.html>`__ and a set 
 simplifying machine learning computations.
 
 Ray is part of the `AMD LLM Extension toolkit
-<https://rocm.docs.amd.com/projects/llmextension/en/docs-26.10/>`__.
+<https://rocm.docs.amd.com/projects/llmextension/en/docs-26.11/>`__.
 
-The Ray public repository is located at `https://github.com/AMD-Ecosystem/ray <https://github.com/AMD-Ecosystem/ray>`__.
+The Ray public repository is located at `https://github.com/AMD-Ecosystem/ray/tree/release/2.59.0.amd0 <https://github.com/AMD-Ecosystem/ray/tree/release/2.59.0.amd0>`__.
 
 .. grid:: 2
   :gutter: 3
